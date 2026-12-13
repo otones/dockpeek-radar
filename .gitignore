@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# runtime state of the radar (sqlite) and any local build output
+data/
+*.db
+*.sqlite
+
+# local secrets
+.env
+
+# local QC artifacts: screenshots + deploy scripts that carry host credentials
+qc-test/

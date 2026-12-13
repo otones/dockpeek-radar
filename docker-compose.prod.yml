@@ -1,0 +1,28 @@
+services:
+  dockpeek:
+    image: dockpeek-radar:1.2.0
+    container_name: dockpeek
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - "61001:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      USERNAME: ${USERNAME}
+      PASSWORD: ${PASSWORD}
+      TZ: Asia/Shanghai
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      RADAR_INTERVAL_H: "6"
+      RADAR_GAP_S: "2"
+      RADAR_HTTP_TIMEOUT: "20"
+      RADAR_IMAGE_PULL: "true"
+    volumes:
+      - /vol1/1000/docker/dockpeek-radar/data:/data
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /vol1/1000/docker:/host/docker:ro
+      - /vol1/1000/SYS/Docker:/host/sysdocker:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "5"

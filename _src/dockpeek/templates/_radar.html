@@ -1,0 +1,35 @@
+{# RADAR-FORK: upstream view, injected after dockpeek's own table #}
+<div id="view-upstream" class="radar-view hidden">
+  <div class="radar-bar">
+    <input type="text" id="up-search" placeholder="搜索：项目 / 仓库 / #基础 / behind:>0">
+    <button id="up-check" class="radar-btn primary" data-scope="all">检查上游</button>
+    <span class="radar-hint" id="up-meta">读 GitHub release · 与镜像检查互不影响</span>
+  </div>
+  <div class="radar-table-wrap">
+    <table class="radar-table">
+      <thead>
+        <tr>
+          <th style="width:22%">项目</th>
+          <th style="width:11%">分类</th>
+          <th style="width:24%">镜像</th>
+          <th style="width:25%">上游版本</th>
+          <th style="width:10%">容器</th>
+          <th style="width:8%"></th>
+        </tr>
+      </thead>
+      <tbody id="up-rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="radar-modal" class="modal-overlay hidden">
+  <div class="modal-content radar-modal-box" style="position:relative">
+    <button class="rm-close" id="rm-close" aria-label="Close">&#10005;</button>
+    <div class="rm-head">
+      <div class="rm-title" id="rm-title"></div>
+      <div class="rm-sub" id="rm-sub"></div>
+    </div>
+    <div class="rm-scroll" id="rm-body"></div>
+    <div class="rm-foot" id="rm-foot"></div>
+  </div>
+</div>

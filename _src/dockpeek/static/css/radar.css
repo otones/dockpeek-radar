@@ -1,0 +1,861 @@
+/* RADAR-FORK: only the pieces Tailwind cannot express. Everything else reuses
+   dockpeek's own utility classes so both themes keep working. */
+
+.radar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 0.6rem;
+  background-color: #eef1f4;
+}
+
+body.dark-mode .radar-tabs {
+  background-color: #21262d;
+}
+
+.radar-tab {
+  border: 0;
+  background: transparent;
+  color: #57606a;
+  font-size: 13px;
+  line-height: 1;
+  padding: 7px 12px;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+body.dark-mode .radar-tab {
+  color: #8b949e;
+}
+
+.radar-tab:hover {
+  color: #24292e;
+}
+
+body.dark-mode .radar-tab:hover {
+  color: #c9d1d9;
+}
+
+.radar-tab.is-on {
+  background-color: #ffffff;
+  color: #24292e;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+body.dark-mode .radar-tab.is-on {
+  background-color: #30363d;
+  color: #e6edf3;
+}
+
+.radar-tab-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background-color: rgba(207, 49, 59, 0.12);
+  color: #cf313b;
+}
+
+#tabInvCount {
+  background-color: rgba(110, 119, 129, 0.14);
+  color: #57606a;
+}
+
+body.dark-mode #tabInvCount {
+  background-color: rgba(139, 148, 158, 0.16);
+  color: #8b949e;
+}
+
+.radar-tab-count:empty {
+  display: none;
+}
+
+body.dark-mode .radar-tab-count {
+  background-color: rgba(239, 50, 62, 0.18);
+  color: #ff7b72;
+}
+
+.radar-view {
+  padding: 0 2rem 2rem;
+}
+
+.radar-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.radar-bar input {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 9px 12px;
+  font-size: 13px;
+  border: 1px solid #d0d7de;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #24292e;
+}
+
+body.dark-mode .radar-bar input {
+  background: #0d1117;
+  border-color: #30363d;
+  color: #aab0b5;
+}
+
+.radar-btn {
+  border: 1px solid #d0d7de;
+  background: #f6f8fa;
+  color: #24292e;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.radar-btn:hover {
+  background: #eef1f4;
+}
+
+.radar-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+body.dark-mode .radar-btn {
+  border-color: #30363d;
+  background: #21262d;
+  color: #c9d1d9;
+}
+
+body.dark-mode .radar-btn:hover {
+  background: #30363d;
+}
+
+.radar-btn.primary {
+  border-color: #2f81f7;
+  background: #2f81f7;
+  color: #ffffff;
+}
+
+.radar-btn.primary:hover {
+  background: #1f6feb;
+}
+
+.radar-hint {
+  font-size: 11.5px;
+  color: #6e7781;
+}
+
+body.dark-mode .radar-hint {
+  color: #8b949e;
+}
+
+.radar-table-wrap {
+  overflow-x: auto;
+}
+
+.radar-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+body.dark-mode .radar-table {
+  background: #161b22;
+}
+
+.radar-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #57606a;
+  padding: 10px 12px;
+  background: #f7f7f7;
+  border-bottom: 1px solid #e1e4e8;
+  white-space: nowrap;
+}
+
+body.dark-mode .radar-table th {
+  background: #21262d;
+  color: #8b949e;
+  border-bottom-color: #232831;
+}
+
+.radar-table td {
+  padding: 11px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #eaeef2;
+  vertical-align: middle;
+}
+
+body.dark-mode .radar-table td {
+  border-bottom-color: #232831;
+  color: #c9d1d9;
+}
+
+.radar-table tbody tr {
+  cursor: pointer;
+}
+
+.radar-table tbody tr:hover {
+  background: #f6f8fa;
+}
+
+body.dark-mode .radar-table tbody tr:hover {
+  background: #21262d;
+}
+
+.radar-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.radar-name small {
+  flex-shrink: 0;
+  font-weight: 400;
+  font-size: 10.5px;
+  color: #6e7781;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+body.dark-mode .radar-name small {
+  color: #8b949e;
+  border-color: #30363d;
+}
+
+.radar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  background: #8b949e;
+}
+
+.radar-cat {
+  color: #57606a;
+  white-space: nowrap;
+}
+
+body.dark-mode .radar-cat {
+  color: #8b949e;
+}
+
+.radar-cat[data-cat="media"] .radar-dot { background: #cf313b; }
+.radar-cat[data-cat="finance"] .radar-dot { background: #bf8700; }
+.radar-cat[data-cat="idol"] .radar-dot { background: #8250df; }
+.radar-cat[data-cat="news"] .radar-dot { background: #1a7f37; }
+.radar-cat[data-cat="basic"] .radar-dot { background: #57606a; }
+
+.radar-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  background: #f6f8fa;
+  border-radius: 4px;
+  padding: 2px 6px;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+body.dark-mode .radar-chip {
+  background: #21262d;
+  color: #c9d1d9;
+}
+
+.radar-repo {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: #57606a;
+  display: inline-block;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+  margin-right: 2px;
+}
+
+body.dark-mode .radar-repo {
+  color: #8b949e;
+}
+
+.radar-behind {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(207, 49, 59, 0.12);
+  color: #cf313b;
+  margin-left: 6px;
+}
+
+body.dark-mode .radar-behind {
+  background: rgba(239, 50, 62, 0.18);
+  color: #ff7b72;
+}
+
+.radar-ok {
+  color: #1a7f37;
+  font-size: 12px;
+}
+
+body.dark-mode .radar-ok {
+  color: #3fb950;
+}
+
+.radar-warn {
+  color: #9a6700;
+  font-size: 11.5px;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+body.dark-mode .radar-warn {
+  color: #d29922;
+}
+
+.radar-err {
+  color: #cf313b;
+}
+
+body.dark-mode .radar-err {
+  color: #f85149;
+}
+
+.radar-empty {
+  padding: 40px 12px;
+  text-align: center;
+  color: #6e7781;
+  font-size: 13px;
+}
+
+/* ---- detail modal ---- */
+.modal-content.radar-modal-box {
+  text-align: left;
+  max-width: 720px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.rm-head {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid #eaeef2;
+}
+
+body.dark-mode .rm-head {
+  border-bottom-color: #232831;
+}
+
+.rm-title {
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rm-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6e7781;
+}
+
+body.dark-mode .rm-sub {
+  color: #8b949e;
+}
+
+.rm-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  color: #8b949e;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.rm-scroll {
+  padding: 16px 20px 4px;
+  overflow-y: auto;
+  max-height: calc(86vh - 140px);
+}
+
+.rm-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.rm-sec {
+  border-top: 1px solid #eaeef2;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+body.dark-mode .rm-sec {
+  border-top-color: #232831;
+}
+
+.rm-sec-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.rm-sec-n {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #6e7781;
+}
+
+body.dark-mode .rm-sec-n {
+  color: #8b949e;
+}
+
+.rm-sec-h b {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rm-list {
+  margin: 0;
+  padding-left: 20px;
+  list-style: decimal;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #24292e;
+}
+
+body.dark-mode .rm-list {
+  color: #c9d1d9;
+}
+
+.rm-list li {
+  margin: 3px 0;
+}
+
+.rm-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rm-note {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #57606a;
+}
+
+body.dark-mode .rm-note {
+  color: #8b949e;
+}
+
+.rm-risk {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.rm-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid #eaeef2;
+  flex-wrap: wrap;
+}
+
+body.dark-mode .rm-foot {
+  border-top-color: #232831;
+}
+
+.rm-foot-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rm-item {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #eaeef2;
+}
+
+body.dark-mode .rm-item {
+  border-bottom-color: #232831;
+}
+
+.rm-item:last-child {
+  border-bottom: 0;
+}
+
+.rm-item .d {
+  color: #6e7781;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  min-width: 62px;
+}
+
+@media (max-width: 760px) {
+  /* dockpeek 的头部是单行 flex，窄屏放不下 h1 + 三个视图 tab，这里让它换行 */
+  .container-top > .flex.justify-between {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .container-top > .flex.justify-between > .flex:first-child {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .container-top > .flex.justify-between > .controls-container {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .logo-title {
+    font-size: 1.5rem;
+    margin-right: 0.4em;
+  }
+
+  .radar-tabs {
+    width: 100%;
+  }
+
+  .radar-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .radar-view {
+    padding: 0 1rem 1.5rem;
+  }
+
+  .radar-table {
+    min-width: 640px;
+  }
+
+  .rm-scroll {
+    padding: 12px 14px 4px;
+  }
+
+  .rm-foot {
+    padding: 12px 14px;
+  }
+}
+
+/* RADAR-FORK: asset columns on dockpeek's own container table */
+.radar-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 4px;
+  margin: -2px -4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.radar-cat-chip:hover {
+  background: #eef1f4;
+}
+
+body.dark-mode .radar-cat-chip:hover {
+  background: #21262d;
+}
+
+.radar-warn-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #bf8700;
+  display: inline-block;
+  margin-left: 3px;
+  flex-shrink: 0;
+}
+
+.radar-fn {
+  display: block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radar-none {
+  color: #b1b8c0;
+}
+
+.table-cell-category {
+  white-space: nowrap;
+}
+
+/* names are identifiers: one line, the stack gets the space */
+.container-name-cell [data-content="container-name"] {
+  white-space: nowrap;
+}
+
+.table-cell-stack .stack-link {
+  display: inline-block;
+  max-width: 104px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.table-cell-function {
+  color: #6e7781;
+}
+
+.radar-soft-warn {
+  color: #9a6700;
+  text-decoration: none;
+  border-bottom: 1px dotted #d4a72c;
+}
+
+body.dark-mode .radar-soft-warn {
+  color: #d29922;
+  border-bottom-color: #9e6a03;
+}
+
+/* RADAR-FORK: container detail (mounts / ports / repo / compose) */
+/* absolute so a long name never pushes the icon onto a second line */
+.container-name-cell {
+  position: relative;
+  padding-right: 26px !important;
+}
+
+.detail-button {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  color: #b1b8c0;
+  line-height: 0;
+}
+
+.detail-button:hover {
+  color: #2f81f7;
+}
+
+body.dark-mode .detail-button {
+  color: #6e7681;
+}
+
+body.dark-mode .detail-button:hover {
+  color: #58a6ff;
+}
+
+.cd-state {
+  font-size: 11px;
+  font-weight: 400;
+  color: #8b949e;
+  margin-left: 6px;
+}
+
+.cd-link {
+  color: #0969da;
+  text-decoration: none;
+}
+
+.cd-link:hover {
+  text-decoration: underline;
+}
+
+body.dark-mode .cd-link {
+  color: #58a6ff;
+}
+
+.cd-muted {
+  color: #8b949e;
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+.cd-grid {
+  border-top: 1px solid #eaeef2;
+}
+
+.cd-row {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eaeef2;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cd-row:last-child {
+  border-bottom: 0;
+}
+
+.cd-k {
+  flex: 0 0 64px;
+  color: #8b949e;
+}
+
+.cd-v {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body.dark-mode .cd-grid,
+body.dark-mode .cd-row,
+body.dark-mode .cd-mounts th,
+body.dark-mode .cd-mounts td {
+  border-color: #21262d;
+}
+
+.cd-mount-wrap {
+  overflow-x: auto;
+}
+
+.cd-mounts {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.cd-mounts th {
+  text-align: left;
+  font-weight: 500;
+  color: #8b949e;
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid #eaeef2;
+  white-space: nowrap;
+}
+
+.cd-mounts td {
+  padding: 5px 8px 5px 0;
+  border-bottom: 1px solid #eaeef2;
+  vertical-align: top;
+}
+
+.cd-mounts code {
+  white-space: nowrap;
+}
+
+.cd-mode {
+  display: inline-block;
+  font-size: 11px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #ddf4ff;
+  color: #0969da;
+}
+
+.cd-mode.ro {
+  background: #f0f1f3;
+  color: #57606a;
+}
+
+body.dark-mode .cd-mode {
+  background: #12314a;
+  color: #58a6ff;
+}
+
+body.dark-mode .cd-mode.ro {
+  background: #21262d;
+  color: #8b949e;
+}
+
+.cd-ports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+}
+
+.cd-port {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cd-arrow {
+  color: #b1b8c0;
+}
+
+.cd-mode,
+.cd-mounts td:nth-child(3),
+.cd-mounts td:nth-child(4) {
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .cd-mounts thead {
+    display: none;
+  }
+
+  .cd-mounts tr {
+    display: block;
+    padding: 7px 0;
+    border-bottom: 1px solid #eaeef2;
+  }
+
+  .cd-mounts td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .cd-mounts td code {
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  .cd-mounts td:nth-child(3),
+  .cd-mounts td:nth-child(4) {
+    display: inline-block;
+    margin: 3px 10px 0 0;
+  }
+
+  body.dark-mode .cd-mounts tr {
+    border-color: #21262d;
+  }
+}

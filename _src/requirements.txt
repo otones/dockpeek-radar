@@ -1,0 +1,8 @@
+Flask
+Flask-Cors
+Flask-Login
+werkzeug
+docker
+packaging
+gunicorn
+gevent
