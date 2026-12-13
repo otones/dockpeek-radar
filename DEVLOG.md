@@ -142,3 +142,16 @@ dockpeek 原版英文界面 + 二开三视图统一中文，品牌名 `dockpeek`
 - staging（61006）建 → 验 → `docker compose down` 已删，当前只有 61001 一个实例
 - prod `/vol1/1000/SYS/Docker/Dockpeek/docker-compose.yml` image → `dockpeek-radar:1.2.0`，
   `up -d --force-recreate`；`docker inspect` 确认 Image=`dockpeek-radar:1.2.0`
+
+---
+
+## 2026-12-14 00:20 — 发布到 GitHub（otones/dockpeek-radar，public）
+
+- 首个 commit 90 文件、19982 行；仓库根 = 项目根，`_src/` 保留完整上游源码树（构建入口 `_src/Dockerfile`）
+- 新增根 `README.md`（对外门面：加了什么 / 目录 / 运行 / 许可，并列出新增与改动文件范围）
+- 新增 `docker-compose.yml`：`build: ./_src`（VERSION 1.7.3-radar.5）→ `dockpeek-radar:1.2.0`，
+  端口 `${DOCKPEEK_PORT:-61001}:8000`，host 校验根用 `${DOCKER_ROOT}` / `${SYSDOCKER_ROOT}` 可覆盖
+- `.gitignore` 排除 `qc-test/`（含明文 sudo 密码与 3.4M 截图）、`data/`、`*.db`、`.env`、`__pycache__`
+- `.env.example` 的 `USERNAME=otones` / `PASSWORD=123456` 改为 `admin` / `change_me` 占位（原来是本地实际值）
+- 保留 `_src/LICENSE`（上游 MIT，Copyright dockpeek）；`_src/` 内上游原样代码 + 8 个新增文件、
+  9 个 `RADAR-FORK` 改动点，README 末尾列明
