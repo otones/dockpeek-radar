@@ -62,7 +62,7 @@ docker compose ps         # 打开 http://<host>:61001
 
 ## 许可
 
-上游 dockpeek 为 MIT（见 `_src/LICENSE`），本二开同样以 MIT 发布。
+上游 dockpeek 为 MIT（见根 `LICENSE` 与 `_src/LICENSE`），本二开同样以 MIT 发布，版权声明中已追加二开部分。
 `_src/` 内除下列新增/改动文件外均为上游原样代码：
 
 - 新增：`dockpeek/radar/*`、`dockpeek/templates/_radar.html`、
