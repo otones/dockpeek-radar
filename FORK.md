@@ -15,7 +15,7 @@ dockpeek/radar/github.py     GitHub releases/tags + ETag 缓存 + tag_prefix 过
 dockpeek/radar/probe.py      本地版本探针（file/exec/image_tag）+ 部署漂移
 dockpeek/radar/checker.py    落后计算、基线自动前移、6h 调度（flock 单实例）
 dockpeek/radar/inventory.py  docker.sock 实时资产台账
-dockpeek/radar/seed.py       19 项目台账 + 5 个二开项目的清单
+dockpeek/radar/seed.py       19 项目台账（4 个 enabled 进上游视图，含 Dockpeek 自身）+ 5 个二开项目的清单
 dockpeek/templates/_radar.html
 dockpeek/static/js/modules/radar.js      上游视图 + 上游详情弹窗
 dockpeek/static/js/modules/assets.js     资产索引（分类/功能/告警）查询层
