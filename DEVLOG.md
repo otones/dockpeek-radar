@@ -155,3 +155,26 @@ dockpeek 原版英文界面 + 二开三视图统一中文，品牌名 `dockpeek`
 - `.env.example` 的 `USERNAME=otones` / `PASSWORD=123456` 改为 `admin` / `change_me` 占位（原来是本地实际值）
 - 保留 `_src/LICENSE`（上游 MIT，Copyright dockpeek）；`_src/` 内上游原样代码 + 8 个新增文件、
   9 个 `RADAR-FORK` 改动点，README 末尾列明
+
+---
+
+## 2026-12-14 00:20 — v1.3：Dockpeek 自己进「上游更新」视图（1.3.0）
+
+### 改动
+- `radar/seed.py` 的 `dockpeek` 条目：`enabled` 0 → 1、`repo_kind` upstream → fork，
+  补 `image: dockpeek-radar:1.3.0`、`tag_prefix: v`、`strategy: release`、`baseline_ref: v1.7.3`、
+  `probe: exec → sh -c 'echo $VERSION'`（pattern 保留 `-radar.N` 后缀，页面可见补丁级）
+- 版本号：镜像 `dockpeek-radar:1.3.0`，build arg `VERSION` `1.7.3-radar.5` → `1.7.3-radar.6`
+- 三份 compose（根 / prod / staging）同步 tag
+
+### 验收（MePro 61001，1.3.0，Edge + Playwright）
+- 上游视图 4 行：nexttodo 落后 1 · rust-srec 落后 1 · **Dockpeek 已最新** · QuickCut 已最新；tab 计数 2
+- Dockpeek 行：`二开 · 基础 · dockpeek-radar:1.3.0 · dockpeek/dockpeek 已最新 v1.7.3 · 1/1`
+- 详情弹窗：`本地 v1.7.3-radar.6 → 最新 v1.7.3`、基线 v1.7.3、04 风险「薄壳」+ 04 段全部正常
+- `POST /radar/api/check` → counts `{current 2, updated 2, error 0, stale 0}`；deploy 全 `ok`
+- 0 pageerror / 0 console.error
+- 截图 `qc-test/up-01-list.png`、`up-02-detail.png`
+
+### 注意
+- staging（61006）与 prod 共用 `/vol1/1000/docker/dockpeek-radar/data`，两个实例抢 flock 时只有先启动的
+  那个跑调度；staging 验证时改用 `POST /radar/api/check` 手动触发。验证完 staging 已 `down` 删除

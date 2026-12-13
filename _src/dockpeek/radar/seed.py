@@ -12,10 +12,17 @@ SEED: list[dict[str, Any]] = [
     {
         "key": "dockpeek", "title": "Dockpeek", "category": "basic",
         "port_doc": "61001", "function": "容器总览与一键更新（本页即二开版）",
-        "repo": "dockpeek/dockpeek", "repo_kind": "upstream",
+        "repo": "dockpeek/dockpeek", "repo_kind": "fork",
         "compose_path": "/vol1/1000/SYS/Docker/Dockpeek/docker-compose.yml",
         "containers": ["dockpeek"],
-        "enabled": 0,
+        "enabled": 1,
+        "image": "dockpeek-radar:1.3.0", "tag_prefix": "v", "strategy": "release",
+        "baseline_ref": "v1.7.3",
+        # the running image carries the upstream version as $VERSION ("1.7.3-radar.6");
+        # keep the -radar suffix so the page shows which patch level is deployed
+        "probe": {"type": "exec", "container": "dockpeek",
+                  "cmd": ["sh", "-c", "echo $VERSION"],
+                  "pattern": "^(\\d+\\.\\d+\\.\\d+[-\\w.]*)", "prefix": "v"},
         "touched_files": [
             "dockpeek/radar/：上游版本蓝图（store / github / probe / checker / seed）",
             "templates/index.html + _radar.html：Upstream / Inventory 两个视图",

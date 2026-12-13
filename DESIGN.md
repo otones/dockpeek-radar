@@ -376,3 +376,30 @@ env：SECRET_KEY、USERNAME、PASSWORD、TZ、GITHUB_TOKEN（可选）、
 - 深色主题可读；430px 挂载表转卡片式，整页无横向滚动（`scrollWidth=430`）
 - 0 pageerror、0 console.error、0 个 4xx
 - 截图 `qc-test/mg-final-01.png`、`det-01-sorted.png`、`det-05-top.png`、`det-06-bottom.png`、`det-07-dark.png`、`det-08-mobile.png`
+
+---
+
+## 12. v1.3：Dockpeek 自身进上游视图（2026-12-14）
+
+上游视图此前只有 nexttodo / rust-srec / quickcut —— `seed.py` 里 `dockpeek` 的 `enabled` 是 0，
+它只作为容器表台账存在。现在补成 1，并配齐探针：
+
+| 字段 | 值 | 理由 |
+|---|---|---|
+| `repo_kind` | `fork` | 我们确实改了源码（radar 蓝图 + 前端 fork 点），标「二开」比「上游」准确 |
+| `image` | `dockpeek-radar:1.3.0` | 部署漂移检测用：容器 ImageID 与同 tag 当前指向比对，build 了没 recreate 会报 `stale` |
+| `tag_prefix` / `strategy` | `v` / `release` | 上游发 GitHub Release（v1.7.3 起） |
+| `baseline_ref` | `v1.7.3` | 我们 rebase 到的那一版；与 `baseline_note` 的 d506f3a 对应 |
+| `probe` | `exec`：`sh -c 'echo $VERSION'`，pattern `^(\d+\.\d+\.\d+[-\w.]*)`，prefix `v` | 镜像里 `ENV VERSION` 就是上游版本号，容器内直接读 |
+
+为什么 **不用 image_tag**：镜像 tag 是 `1.3.0`，那是二开自己的发布号，与上游 `v1.7.3` 是两套号，
+混用会让「落后 N」变成噪声。为什么 **pattern 保留 `-radar.6` 后缀**：页面要能看出部署的是哪一个补丁级，
+弹窗显示「本地 v1.7.3-radar.6 → 最新 v1.7.3」。
+
+代价（有意）：带 `-radar` 的本地 ref 不在上游 release 列表里，`checker` 不会自动前移基线 ——
+rebase 到 v1.8.x 后要点一次「基线前移」，而不是让二开标签冒充上游版本。
+
+验收（MePro 61001，1.3.0）：上游视图 4 行（nexttodo 落后 1、rust-srec 落后 1、Dockpeek 已最新、
+QuickCut 已最新），tab 计数 2；Dockpeek 行 `二开 · 基础 · dockpeek-radar:1.3.0 · dockpeek/dockpeek
+已最新 v1.7.3 · 1/1`；详情弹窗「本地 v1.7.3-radar.6 → 最新 v1.7.3，基线 v1.7.3」；0 前端错误。
+截图 `qc-test/up-01-list.png`、`up-02-detail.png`。
