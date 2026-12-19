@@ -178,3 +178,22 @@ dockpeek 原版英文界面 + 二开三视图统一中文，品牌名 `dockpeek`
 ### 注意
 - staging（61006）与 prod 共用 `/vol1/1000/docker/dockpeek-radar/data`，两个实例抢 flock 时只有先启动的
   那个跑调度；staging 验证时改用 `POST /radar/api/check` 手动触发。验证完 staging 已 `down` 删除
+
+---
+
+## 2026-12-19 11:52 — v1.4：自动更新重建保留 healthcheck（1.4.0）
+
+### 改动
+- `_src/dockpeek/update_manager.py` `extract()` 增加 `'healthcheck': self.config.get('Healthcheck')`，
+  `containers.create()` 重建时带上；`_recreate_container`（依赖容器）共用，一并生效
+- 版本：镜像 `dockpeek-radar:1.4.0`，build arg `VERSION` `1.7.3-radar.6` → `1.7.3-radar.7`，
+  seed 中 dockpeek 的 image 同步
+- 三个容器补回健康检查：ani-rss / ani-rss-qb 按 compose 既有探针 force-recreate；
+  karakeep-proxy 在 `/vol1/1000/docker/karakeep/docker-compose.yml` 的 proxy 段新增
+  `wget -q -O /dev/null http://127.0.0.1:80/`（备份 `.bak-20261219-hc`）
+
+### 验收
+- staging 端到端：带 `--health-cmd "nginx -t"` 的临时容器走 `ContainerUpdater.update(force=True)`
+  → 重建后 `Config.Healthcheck` 与 labels 保留
+- 61001 浏览器实测：30 行，29 行「健康」，1 行 `mirobody-mirobody_init-1`「已退出」（一次性 init 容器），0 错误
+- 三个容器均 `Up (healthy)`

@@ -34,6 +34,7 @@ dockpeek/static/css/radar.css
 | `dockpeek/static/js/modules/table-renderer.js` | 渲染分类/功能两格 |
 | `dockpeek/static/js/modules/filters.js` | 搜索语法 `#分类`/`warn:1`、分类列排序 |
 | `dockpeek/static/js/modules/column-order.js` | 新列按邻居插入旧 localStorage 顺序 |
+| `dockpeek/update_manager.py` | 重建容器时带上旧容器的 `Healthcheck`（否则自动更新会把健康检查丢掉） |
 | `Dockerfile` | pip 走国内镜像（`PIP_INDEX_URL`） |
 
 ## 跟版（rebase 上游）
@@ -50,7 +51,7 @@ git format-patch -1 --stdout > patches/$(date +%Y%m%d).patch
 
 ## 部署
 
-`docker-compose.prod.yml`：镜像 `dockpeek-radar:1.2.0`，端口 61001，挂载
+`docker-compose.prod.yml`：镜像 `dockpeek-radar:1.4.0`，端口 61001，挂载
 `data` / `docker.sock:rw` / 两个源码只读根。
 
 ```bash

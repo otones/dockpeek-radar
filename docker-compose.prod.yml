@@ -1,6 +1,6 @@
 services:
   dockpeek:
-    image: dockpeek-radar:1.3.0
+    image: dockpeek-radar:1.4.0
     container_name: dockpeek
     restart: unless-stopped
     network_mode: bridge

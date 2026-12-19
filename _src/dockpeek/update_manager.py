@@ -54,6 +54,11 @@ class ContainerConfigExtractor:
             'cap_drop': self.host_config.get('CapDrop'),
             'devices': self.host_config.get('Devices'),
             'security_opt': self.host_config.get('SecurityOpt'),
+            # RADAR-FORK: carry over the container's healthcheck. docker-py's
+            # containers.create() does not inherit Config options from the old
+            # container; without this, every auto-update drops the HEALTHCHECK
+            # and dockpeek flips the status from 健康 back to 运行中.
+            'healthcheck': self.config.get('Healthcheck'),
             'detach': True
         }
     

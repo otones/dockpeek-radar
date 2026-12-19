@@ -16,9 +16,9 @@ SEED: list[dict[str, Any]] = [
         "compose_path": "/vol1/1000/SYS/Docker/Dockpeek/docker-compose.yml",
         "containers": ["dockpeek"],
         "enabled": 1,
-        "image": "dockpeek-radar:1.3.0", "tag_prefix": "v", "strategy": "release",
+        "image": "dockpeek-radar:1.4.0", "tag_prefix": "v", "strategy": "release",
         "baseline_ref": "v1.7.3",
-        # the running image carries the upstream version as $VERSION ("1.7.3-radar.6");
+        # the running image carries the upstream version as $VERSION ("1.7.3-radar.7");
         # keep the -radar suffix so the page shows which patch level is deployed
         "probe": {"type": "exec", "container": "dockpeek",
                   "cmd": ["sh", "-c", "echo $VERSION"],

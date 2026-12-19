@@ -403,3 +403,27 @@ rebase 到 v1.8.x 后要点一次「基线前移」，而不是让二开标签�
 QuickCut 已最新），tab 计数 2；Dockpeek 行 `二开 · 基础 · dockpeek-radar:1.3.0 · dockpeek/dockpeek
 已最新 v1.7.3 · 1/1`；详情弹窗「本地 v1.7.3-radar.6 → 最新 v1.7.3，基线 v1.7.3」；0 前端错误。
 截图 `qc-test/up-01-list.png`、`up-02-detail.png`。
+
+
+---
+
+## 13. v1.4：自动更新重建保留 healthcheck（2026-12-19）
+
+现象：ani-rss、ani-rss-qb 在 compose 里写了 `healthcheck`，却显示「运行中」；原因是它们
+5 天前被 dockpeek 的自动更新重建过一次。`update_manager.ContainerConfigExtractor.extract()`
+只搬运 name/hostname/user/working_dir/labels/env/cmd/entrypoint/binds/ports/network_mode/
+restart_policy/privileged/cap_add/cap_drop/devices/security_opt，唯独漏了 `Config.Healthcheck`，
+`containers.create()` 又不会从旧容器继承配置，于是新容器没有探针，状态从「健康」退回「运行中」。
+
+修复：
+
+- `extract()` 增加 `'healthcheck': self.config.get('Healthcheck')`（inspect 里的纳秒值原样透传给
+  docker-py `containers.create(healthcheck=...)`）。`_perform_update` 与 `_recreate_container`
+  （依赖容器）共用该提取器，两条重建路径一并生效。
+- 旧容器未定义健康检查时值为 `None`，被 `_create_and_start` 的 `clean_config` 过滤，行为不变；
+  镜像自带 `HEALTHCHECK` 时仍走镜像默认。
+- 补回三个容器的健康检查：ani-rss、ani-rss-qb 的 compose 本就带探针，重新 `compose up -d
+  --force-recreate` 即可；karakeep-proxy（nginx）在 `karakeep/docker-compose.yml` 的 `proxy`
+  段新增 `wget -q -O /dev/null http://127.0.0.1:80/`（30s/5s/3 次，先备份 `.bak-20261219-hc`）。
+- 验证：在 staging 里用带 healthcheck 的临时容器跑 `ContainerUpdater.update(force=True)`，
+  重建后 `Config.Healthcheck` 与 labels 原样保留；61001 容器表 29 个运行中容器全「健康」。
